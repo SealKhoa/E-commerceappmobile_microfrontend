@@ -48,14 +48,14 @@ public class MainActivity extends AppCompatActivity {
             String pass = edtPassword.getText().toString();
 
             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
-            String savedEmail = sharedPreferences.getString("ema" +
-                   "il", "");
+            String savedEmail = sharedPreferences.getString("email", "");
             String savedPass = sharedPreferences.getString("password", "");
 
             if (email.equals(savedEmail) && pass.equals(savedPass) && !email.isEmpty()) {
                 Toast.makeText(this, "Login Success", Toast.LENGTH_SHORT).show();
                 
-                Intent intent = new Intent(MainActivity.this, HomeAlice.class);
+                // Chuyển hướng tới HomeListView
+                Intent intent = new Intent(MainActivity.this, HomeListView.class);
                 startActivity(intent);
                 finish();
             } else {
